@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Book Store</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f9f9f9; }
+    header { background: #2c3e50; color: white; padding: 1rem; text-align: center; }
+    nav { display: flex; justify-content: center; background: #34495e; flex-wrap: wrap; }
+    nav a { color: white; padding: 1rem; text-decoration: none; }
+    nav a:hover { background: #2c3e50; }
+    .container { max-width: 1200px; margin: auto; padding: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .book { background: white; border-radius: 10px; padding: 1rem; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s; }
+    .book:hover { transform: scale(1.05); }
+    .book img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
+    .book h3 { margin: 0.5rem 0; }
+    .price { color: green; font-weight: bold; }
+    button { background: #2c3e50; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #34495e; }
+    #cart { max-width: 800px; margin: 2rem auto; background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    #cart h2 { margin-bottom: 1rem; }
+    #cart ul { list-style: none; padding: 0; }
+    #cart ul li { display: flex; justify-content: space-between; margin: 0.5rem 0; padding-bottom: 0.5rem; border-bottom: 1px solid #ddd; }
+    form { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    input, select { padding: 0.7rem; border: 1px solid #ccc; border-radius: 5px; font-size: 1rem; }
+    footer { background: #2c3e50; color: white; text-align: center; padding: 1rem; margin-top: 2rem; }
+    section.policy { max-width:800px; margin:2rem auto; background:white; padding:1.5rem; border-radius:10px; box-shadow:0 4px 6px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 Shivam Book Store</h1>
+    <p>Buy your favorite books online</p>
+  </header>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Categories</a>
+    <a href="#cart">Cart</a>
+    <a href="#refund">Refund Policy</a>
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#terms">Terms & Conditions</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="container">
+    <div class="book">
+      <img src="https://covers.openlibrary.org/b/id/10523366-L.jpg" alt="Book 1">
+      <h3>Atomic Habits</h3>
+      <p class="price" data-price="299">₹299</p>
+      <button onclick="addToCart('Atomic Habits', 299)">Add to Cart</button>
+    </div>
+
+    <div class="book">
+      <img src="https://covers.openlibrary.org/b/id/11153258-L.jpg" alt="Book 2">
+      <h3>The Psychology of Money</h3>
+      <p class="price" data-price="199">₹199</p>
+      <button onclick="addToCart('The Psychology of Money', 199)">Add to Cart</button>
+    </div>
+
+    <div class="book">
+      <img src="https://covers.openlibrary.org/b/id/12652406-L.jpg" alt="Book 3">
+      <h3>Rich Dad Poor Dad</h3>
+      <p class="price" data-price="249">₹249</p>
+      <button onclick="addToCart('Rich Dad Poor Dad', 249)">Add to Cart</button>
+    </div>
+
+    <div class="book">
+      <img src="https://covers.openlibrary.org/b/id/13518298-L.jpg" alt="Book 4">
+      <h3>Ikigai</h3>
+      <p class="price" data-price="179">₹179</p>
+      <button onclick="addToCart('Ikigai', 179)">Add to Cart</button>
+    </div>
+  </section>
+
+  <section id="cart">
+    <h2>🛒 Shopping Cart</h2>
+    <ul id="cart-items"></ul>
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <h2>Checkout</h2>
+    <form id="checkout-form" onsubmit="submitOrder(event)">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="text" id="address" placeholder="Address" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <select id="payment" required>
+        <option value="">Select Payment Method</option>
+        <option value="COD">Cash on Delivery</option>
+        <option value="UPI">UPI</option>
+        <option value="Card">Credit/Debit Card</option>
+      </select>
+      <button type="submit">Place Order</button>
+    </form>
+    <p id="order-message" style="color:green; margin-top:1rem;"></p>
+  </section>
+
+  <section id="refund" class="policy">
+    <h2>📜 Refund Policy</h2>
+    <p>You can request a refund within <strong>7 days of delivery</strong>, provided the book is unused and in its original condition.</p>
+    <ul>
+      <li>Refunds will be processed within 5–7 business days.</li>
+      <li>COD orders refunded via bank transfer/UPI.</li>
+      <li>Shipping charges are non-refundable.</li>
+    </ul>
+  </section>
+
+  <section id="privacy" class="policy">
+    <h2>🔒 Privacy Policy</h2>
+    <p>We collect only necessary information to process your order. Your data is never shared with third parties.</p>
+  </section>
+
+  <section id="terms" class="policy">
+    <h2>⚖️ Terms & Conditions</h2>
+    <p>By ordering, you agree to our terms:</p>
+    <ul>
+      <li>All prices include taxes.</li>
+      <li>Orders processed after payment confirmation.</li>
+      <li>We may cancel suspicious orders.</li>
+      <li>Delivery times vary by location.</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="policy">
+    <h2>📞 Contact Us</h2>
+    <ul>
+      <li><strong>📍 Address:</strong> Deen Dayal nagar purani khadra chungi Lucknow</li>
+      <li><strong>📞 Phone:</strong> +918707238509</li>
+      <li><strong>✉️ Email:</strong> devildata021@gmail.com</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 My Book Store. All rights reserved.</p>
+    <p>
+      <a href="#refund" style="color: #fff; text-decoration: underline;">Refund Policy</a> | 
+      <a href="#privacy" style="color: #fff; text-decoration: underline;">Privacy Policy</a> | 
+      <a href="#terms" style="color: #fff; text-decoration: underline;">Terms & Conditions</a> | 
+      <a href="#contact" style="color: #fff; text-decoration: underline;">Contact Us</a>
+    </p>
+    <p>📍 Deen Dayal nagar purani khadra chungi Lucknow | 📞 +918707238509 | ✉️ devildata021@gmail.com</p>
+  </footer>
+
+  <script>
+    let cart = [];
+    let total = 0;
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      total += price;
+      renderCart();
+    }
+    function renderCart() {
+      const cartList = document.getElementById('cart-items');
+      cartList.innerHTML = '';
+      cart.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `${item.name} - ₹${item.price} <button onclick="removeFromCart(${index})">Remove</button>`;
+        cartList.appendChild(li);
+      });
+      document.getElementById('total').innerText = total;
+    }
+    function removeFromCart(index) {
+      total -= cart[index].price;
+      cart.splice(index, 1);
+      renderCart();
+    }
+    function submitOrder(event) {
+      event.preventDefault();
+      if(cart.length === 0){
+        alert('Your cart is empty!');
+        return;
+      }
+      const name = document.getElementById('name').value;
+      document.getElementById('order-message').innerText = `✅ Thank you, ${name}! Your order has been placed successfully.`;
+      document.getElementById('checkout-form').reset();
+      cart = [];
+      total = 0;
+      renderCart();
+    }
+  </script>
+</body>
+</html>
